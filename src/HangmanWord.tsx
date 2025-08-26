@@ -13,15 +13,25 @@ export function HangmanWord({
     <div
       style={{
         display: "flex",
-        gap: ".25em",
-        fontSize: "6rem",
+        gap: "0.8rem",
+        fontSize: "2.5rem",
         fontWeight: "bold",
         textTransform: "uppercase",
-        fontFamily: "monospace",
+        fontFamily: "Georgia, serif",
+        color: "#2c3e50",
+        justifyContent: "center",
       }}
     >
       {wordToGuess.split("").map((letter, index) => (
-        <span style={{ borderBottom: ".1em solid black" }} key={index}>
+        <span 
+          key={index}
+          style={{ 
+            borderBottom: "3px solid #34495e",
+            minWidth: "40px",
+            textAlign: "center",
+            paddingBottom: "3px",
+          }}
+        >
           <span
             style={{
               visibility:
@@ -29,7 +39,7 @@ export function HangmanWord({
                   ? "visible"
                   : "hidden",
               color:
-                !guessedLetters.includes(letter) && reveal ? "red" : "black",
+                !guessedLetters.includes(letter) && reveal ? "#e74c3c" : "#2c3e50",
             }}
           >
             {letter}
